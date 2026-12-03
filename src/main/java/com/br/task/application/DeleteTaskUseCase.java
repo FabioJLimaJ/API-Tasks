@@ -1,6 +1,7 @@
 package com.br.task.application;
 
 import com.br.task.domain.TaskId;
+import com.br.task.domain.TaskNotFoundException;
 import com.br.task.domain.TaskRepository;
 import org.springframework.stereotype.Service;
 
@@ -15,7 +16,7 @@ public class DeleteTaskUseCase {
 
     public void execute(TaskId taskId) {
         if (repository.findById(taskId).isEmpty()) {
-            System.out.println("nao achei");
+            throw new TaskNotFoundException(taskId);
         }
         repository.delete(taskId);
 

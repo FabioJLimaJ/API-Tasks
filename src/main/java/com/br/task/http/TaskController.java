@@ -1,7 +1,6 @@
 package com.br.task.http;
 
 import com.br.task.application.*;
-import com.br.task.application.input.CreateTaskInput;
 import com.br.task.domain.TaskId;
 import com.br.task.http.request.CreateTaskRequest;
 import com.br.task.http.request.UpdateTaskRequest;
@@ -11,7 +10,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @RestController
@@ -20,16 +18,16 @@ public class TaskController {
 
     private final CreateTaskUseCase createTaskUseCase;
     private final GetTasksUseCase getTasksUseCase;
-    private final GetTaskById getTaskById;
+    private final GetTaskByIdUseCase getTaskByIdUseCase;
     private final DeleteTaskUseCase deleteTaskUseCase;
     private final UpdateTaskUseCase updateTaskUseCase;
 
-    public TaskController(CreateTaskUseCase createTaskUseCase, GetTasksUseCase getTasksUseCase, GetTaskById getTaskById
+    public TaskController(CreateTaskUseCase createTaskUseCase, GetTasksUseCase getTasksUseCase, GetTaskByIdUseCase getTaskByIdUseCase
     , DeleteTaskUseCase deleteTaskUseCase, UpdateTaskUseCase updateTaskUseCase){
         this.deleteTaskUseCase = deleteTaskUseCase;
         this.createTaskUseCase = createTaskUseCase;
         this.getTasksUseCase = getTasksUseCase;
-        this.getTaskById = getTaskById;
+        this.getTaskByIdUseCase = getTaskByIdUseCase;
         this.updateTaskUseCase = updateTaskUseCase;
     }
 
@@ -47,7 +45,7 @@ public class TaskController {
 
     @GetMapping("/{id}")
     TaskResponse read(@PathVariable UUID id){
-        var output = getTaskById.execute(new TaskId(id));
+        var output = getTaskByIdUseCase.execute(new TaskId(id));
         return TaskResponse.from(output);
     }
 
